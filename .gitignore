@@ -2,3 +2,6 @@ venv/
 .venv/
 __pycache__/
 .env
+.venv312/
+__pycache__/
+.env
