@@ -1,0 +1,92 @@
+{
+  "best_k": 7,
+  "class_counts": {
+    "legitimate": 1080,
+    "phishing": 720
+  },
+  "dataset": "synthetic reproducible benchmark; not a measured production dataset",
+  "decision_tree": {
+    "accuracy": 0.9027777777777778,
+    "classification_report": {
+      "Legitimate": {
+        "f1-score": 0.919908466819222,
+        "precision": 0.9095022624434389,
+        "recall": 0.9305555555555556,
+        "support": 216.0
+      },
+      "Phishing": {
+        "f1-score": 0.8763250883392226,
+        "precision": 0.8920863309352518,
+        "recall": 0.8611111111111112,
+        "support": 144.0
+      },
+      "accuracy": 0.9027777777777778,
+      "macro avg": {
+        "f1-score": 0.8981167775792223,
+        "precision": 0.9007942966893454,
+        "recall": 0.8958333333333334,
+        "support": 360.0
+      },
+      "weighted avg": {
+        "f1-score": 0.9024751154272223,
+        "precision": 0.9025358898401641,
+        "recall": 0.9027777777777778,
+        "support": 360.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        201,
+        15
+      ],
+      [
+        20,
+        124
+      ]
+    ]
+  },
+  "knn": {
+    "accuracy": 0.9583333333333334,
+    "classification_report": {
+      "Legitimate": {
+        "f1-score": 0.9655172413793104,
+        "precision": 0.958904109589041,
+        "recall": 0.9722222222222222,
+        "support": 216.0
+      },
+      "Phishing": {
+        "f1-score": 0.9473684210526315,
+        "precision": 0.9574468085106383,
+        "recall": 0.9375,
+        "support": 144.0
+      },
+      "accuracy": 0.9583333333333334,
+      "macro avg": {
+        "f1-score": 0.956442831215971,
+        "precision": 0.9581754590498397,
+        "recall": 0.9548611111111112,
+        "support": 360.0
+      },
+      "weighted avg": {
+        "f1-score": 0.958257713248639,
+        "precision": 0.9583211891576799,
+        "recall": 0.9583333333333334,
+        "support": 360.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        210,
+        6
+      ],
+      [
+        9,
+        135
+      ]
+    ]
+  },
+  "knn_f1_scaled": 0.9473684210526315,
+  "knn_f1_unscaled": 0.8838951310861424,
+  "knn_scaling_f1_improvement": 0.06347328996648915,
+  "n_samples": 1800
+}

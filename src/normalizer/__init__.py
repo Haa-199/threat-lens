@@ -1,0 +1,1 @@
+"""Telemetry normalization and payload canonicalization."""

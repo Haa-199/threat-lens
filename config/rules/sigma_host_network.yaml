@@ -1,0 +1,81 @@
+rules:
+  - id: AEGIS-SQL-001
+    title: SQL Injection
+    category: SQL_Injection
+    mitre_id: T1190
+    mitre_tactic: Initial Access
+    base_score: 78
+    regex_patterns:
+      - '(?:UNION\s+SELECT|SELECT\s+.+\s+FROM|OR\s+\d+\s*=\s*\d+|SLEEP\s*\()'
+    os_event_codes: []
+    soc_action: Isolate the affected service and review web/database telemetry.
+  - id: AEGIS-XSS-001
+    title: Cross-Site Scripting
+    category: XSS_Attack
+    mitre_id: T1059.007
+    mitre_tactic: Execution
+    base_score: 68
+    regex_patterns:
+      - '<\s*SCRIPT\b|JAVASCRIPT\s*:|ONERROR\s*='
+    os_event_codes: []
+    soc_action: Inspect the request and verify output encoding and input handling.
+  - id: AEGIS-PATH-001
+    title: Path Traversal
+    category: Path_Traversal
+    mitre_id: T1083
+    mitre_tactic: Discovery
+    base_score: 72
+    regex_patterns:
+      - '(?:\.\./|\.\.\\|/ETC/PASSWD|\\WINDOWS\\WIN\.INI)'
+    os_event_codes: []
+    soc_action: Review access logs and validate file access controls.
+  - id: AEGIS-CMD-001
+    title: OS Command Injection
+    category: Command_Injection
+    mitre_id: T1059
+    mitre_tactic: Execution
+    base_score: 82
+    regex_patterns:
+      - '(?:;\s*(?:ID|WHOAMI|CAT\s+/)|\|\s*(?:ID|WHOAMI)|\$\((?:ID|WHOAMI)\))'
+    os_event_codes: []
+    soc_action: Investigate the originating request and review process execution telemetry.
+  - id: AEGIS-EXPLOIT-001
+    title: SMB Exploit Indicator
+    category: Malware_Exploit
+    mitre_id: T1210
+    mitre_tactic: Lateral Movement
+    base_score: 90
+    regex_patterns:
+      - 'ETERNALBLUE|MS17[- ]?010|SMB\s+EXPLOIT'
+    os_event_codes: []
+    soc_action: Restrict SMB exposure and investigate the affected host.
+  - id: AEGIS-PS-001
+    title: Suspicious PowerShell Execution
+    category: Suspicious_PowerShell
+    mitre_id: T1059.001
+    mitre_tactic: Execution
+    base_score: 78
+    regex_patterns:
+      - '(?:-ENC(?:ODEDCOMMAND)?\s+\S+|FROMBASE64STRING\s*\(|DOWNLOADSTRING\s*\()'
+    os_event_codes: [4104]
+    soc_action: Preserve PowerShell and process-creation records for investigation.
+  - id: AEGIS-AUDIT-001
+    title: Audit Log Tampering
+    category: Audit_Log_Tampering
+    mitre_id: T1070.001
+    mitre_tactic: Defense Evasion
+    base_score: 92
+    regex_patterns:
+      - 'CLEAR-EVENTLOG|WEVTUTIL\s+(?:CL|CLEAR-LOG)'
+    os_event_codes: [1102]
+    soc_action: Escalate immediately and preserve remaining forensic evidence.
+  - id: AEGIS-SERVICE-001
+    title: Service Persistence
+    category: Service_Persistence
+    mitre_id: T1543.003
+    mitre_tactic: Persistence
+    base_score: 76
+    regex_patterns:
+      - 'CREATE\s+SERVICE|NEW-SERVICE|SC\.EXE\s+CREATE'
+    os_event_codes: [7045]
+    soc_action: Validate the service binary, signer, installation time, and owner.

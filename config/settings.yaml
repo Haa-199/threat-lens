@@ -1,0 +1,23 @@
+app:
+  name: AegisAI-XDR
+  version: 0.2.0
+  database_path: aegis_soc.db
+  rules_path: config/rules/sigma_host_network.yaml
+
+correlation:
+  time_window_seconds: 300
+  static_traffic_tuning: true
+
+assets:
+  default_weight: 1.0
+  criticality_weights:
+    workstation: 1.0
+    server: 1.5
+    domain_controller: 2.0
+    payment_gateway: 2.0
+
+collector:
+  batch_limit: 100
+  linux_log_paths:
+    - /var/log/auth.log
+    - /var/log/syslog

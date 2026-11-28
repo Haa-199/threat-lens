@@ -1,0 +1,11 @@
+pandas
+numpy
+PyYAML
+rich
+scikit-learn
+pytest
+pywin32; platform_system == "Windows"
+psutil
+customtkinter
+matplotlib
+joblib
